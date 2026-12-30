@@ -1,6 +1,6 @@
 import { ArrowUpRight, Check, ChevronDown, Grid2X2 } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router'
+import { Link } from 'react-router'
 import { modes, type Mode } from '../../data/modes'
 
 export default function ModeSwitcher({ mode }: { mode: Mode }) {
@@ -8,10 +8,8 @@ export default function ModeSwitcher({ mode }: { mode: Mode }) {
   const id = useId()
   const root = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
-  const { pathname } = useLocation()
   const Icon = mode.icon
 
-  useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
     if (!open) return
     function outside(event: PointerEvent) {

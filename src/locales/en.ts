@@ -16,9 +16,12 @@ const en = {
     { id: 'experience', label: 'Experience' },
     { id: 'education', label: 'Education' },
     { id: 'awards', label: 'Awards' },
-    { id: 'contact', label: 'Contact' },
   ],
-  noAwards: 'No awards listed for this mode.',
+  contact: {
+    label: 'Contact',
+    heading: 'Let’s talk.',
+    copy: 'Have a web app in mind, a CTF to run, or a security workshop to plan? Send me an email or find me on LinkedIn and GitHub.',
+  },
 } as const
 
 export default en

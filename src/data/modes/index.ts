@@ -24,7 +24,6 @@ export type Mode = {
   experience: { period: string; role: string; place: string; points: string[] }[]
   awards: { date: string; title: string }[]
   education?: { degree: string; school: string; period: string; focus: string }
-  contact: { heading: string; copy: string }
 }
 
 export const modes: readonly Mode[] = [
@@ -50,8 +49,8 @@ export const modes: readonly Mode[] = [
       copy: 'Full-stack developer with hands-on experience in React, Node.js, Python, and PHP. I turn UI/UX concepts into responsive interfaces and scalable back ends.',
     },
     skills: [
-      { title: 'Languages', items: ['JavaScript (ES6+)', 'TypeScript', 'PHP', 'Python', 'SQL', 'NoSQL'] },
-      { title: 'Frameworks & libraries', items: ['React', 'React Native', 'Laravel', 'Express.js', 'Flask', 'MERN Stack', 'Three.js', 'Framer Motion'] },
+      { title: 'Languages', items: ['JavaScript (ES6+)', 'TypeScript', 'PHP', 'Python', 'SQL', 'NoSQL', 'Go'] },
+      { title: 'Frameworks & libraries', items: ['React', 'React Native', 'Laravel', 'Express.js', 'Flask', 'FastApi','MERN Stack', 'Three.js', 'Framer Motion'] },
       { title: 'Design', items: ['Figma', 'Illustrator'] },
     ],
     projects: [
@@ -80,7 +79,6 @@ export const modes: readonly Mode[] = [
       },
     ],
     awards: [],
-    contact: { heading: 'Let’s build something.', copy: 'Have a web app in mind? Reach out on LinkedIn or see what I’m building on GitHub.' },
   },
   {
     id: 'cyber',
@@ -138,6 +136,5 @@ export const modes: readonly Mode[] = [
       period: 'Sep 2023 – Jun 2024',
       focus: 'Network and server administration, Linux, databases, defensive security, and web app development.',
     },
-    contact: { heading: 'Let’s talk security.', copy: 'Reach out on LinkedIn about CTFs, cybersecurity workshops, or collaboration.' },
   },
 ]

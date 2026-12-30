@@ -1,4 +1,5 @@
-import { ArrowRight, Asterisk, Grid2X2, MapPin, Plus } from 'lucide-react'
+import { ArrowRight, Asterisk, Grid2X2, Mail, MapPin, Plus } from 'lucide-react'
+import { FaGithub, FaLinkedin } from 'react-icons/fa6'
 import { useEffect } from 'react'
 import { Link } from 'react-router'
 import Brand from '../../components/ui/Brand'
@@ -12,6 +13,11 @@ export default function Gateway() {
   const { lastMode } = useMode()
   useEffect(() => {
     document.title = `${person.name} — Mode Select`
+    if (window.location.hash === '#contact') {
+      document.getElementById('contact')?.scrollIntoView()
+      document.getElementById('contact-title')?.focus({ preventScroll: true })
+      return
+    }
     window.scrollTo(0, 0)
     document.getElementById('gateway-title')?.focus({ preventScroll: true })
   }, [])
@@ -21,7 +27,10 @@ export default function Gateway() {
         <div className="mx-auto flex min-h-[73px] max-w-[1184px] items-center justify-between gap-4 px-5 sm:px-8">
           <Brand />
           <div className="hidden font-mono text-xs tracking-[.16em] text-[#59555e] md:block">PERSONAL PORTFOLIO</div>
-          <a href="#modes" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#d8d5cd] px-3.5 font-mono text-xs font-bold tracking-[.07em] hover:bg-[#ebe8e0]"><Grid2X2 size={14} aria-hidden="true" /> MODE INDEX</a>
+          <nav aria-label="Main page sections" className="flex items-center gap-2 sm:gap-4">
+            <a href="#contact" className="inline-flex min-h-11 items-center px-1.5 text-sm font-bold hover:underline">{en.contact.label}</a>
+            <a href="#modes" className="hidden sm:inline-flex min-h-11 items-center gap-2 rounded-full border border-[#d8d5cd] px-3.5 font-mono text-xs font-bold tracking-[.07em] hover:bg-[#ebe8e0]"><Grid2X2 size={14} aria-hidden="true" /> MODE INDEX</a>
+          </nav>
         </div>
       </header>
       <main className="mx-auto w-full max-w-[1184px] flex-1 px-5 pt-10 pb-8 sm:px-8 md:pt-12">
@@ -50,6 +59,15 @@ export default function Gateway() {
             <span className="grid size-8 shrink-0 place-items-center rounded-full border border-[#d6d0db]"><Plus size={16} aria-hidden="true" /></span>
             <span className="text-sm font-bold">{en.gateway.upcoming}</span>
             <span className="ml-auto hidden text-sm sm:block">{en.gateway.upcomingNote}</span>
+          </div>
+        </section>
+        <section id="contact" aria-labelledby="contact-title" className="mt-10 scroll-mt-5 rounded-[23px] border border-[#ded4ef] bg-[#eee7f8] p-6 sm:p-9">
+          <h2 id="contact-title" tabIndex={-1} className="font-display text-3xl font-bold tracking-[-.05em] outline-none sm:text-4xl">{en.contact.heading}</h2>
+          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#514a59] sm:text-base">{en.contact.copy}</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a href={`mailto:${person.email}`} className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-[#56318a] px-4 text-sm font-bold text-white hover:underline"><Mail size={16} className="shrink-0" aria-hidden="true" /> {person.email}</a>
+            <a href={person.links.linkedin} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#cbbbe2] bg-white px-4 text-sm font-bold hover:underline"><FaLinkedin size={16} aria-hidden="true" /> LinkedIn</a>
+            <a href={person.links.github} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#cbbbe2] bg-white px-4 text-sm font-bold hover:underline"><FaGithub size={16} aria-hidden="true" /> GitHub</a>
           </div>
         </section>
       </main>

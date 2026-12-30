@@ -1,9 +1,9 @@
-import { createContext, useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router'
-import { modes, type Mode } from '../data/modes'
+import { modes } from '../data/modes'
+import { ModeContext } from './mode'
 
 const key = 'amine-portfolio-mode'
-export const ModeContext = createContext<{ activeMode?: Mode; lastMode?: Mode }>({})
 
 export function ModeProvider({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
@@ -12,9 +12,10 @@ export function ModeProvider({ children }: { children: ReactNode }) {
     try { return modes.find(({ id }) => id === localStorage.getItem(key)) } catch { return undefined }
   })
 
+  if (activeMode && activeMode !== lastMode) setLastMode(activeMode)
+
   useEffect(() => {
     if (!activeMode) return
-    setLastMode(activeMode)
     try { localStorage.setItem(key, activeMode.id) } catch { /* Preferences may be blocked. */ }
   }, [activeMode])
 

@@ -1,7 +1,7 @@
-import { ArrowDown, ArrowUpRight, Award, GraduationCap, MapPin, Terminal, X } from 'lucide-react'
-import { FaGithub, FaLinkedin } from 'react-icons/fa6'
+import { ArrowDown, Award, GraduationCap, MapPin, Terminal, X } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router'
 import Brand from '../../components/ui/Brand'
 import ModeArtwork from '../../components/ui/ModeArtwork'
 import ModeSwitcher from '../../components/ui/ModeSwitcher'
@@ -66,7 +66,11 @@ export default function ModePage({ mode }: { mode: Mode }) {
     hero.current?.focus({ preventScroll: true })
   }, [mode])
 
-  const visibleSections = en.sections.filter(({ id }) => id !== 'education' || mode.education)
+  const visibleSections = en.sections.filter(({ id }) => {
+    if (id === 'education') return Boolean(mode.education)
+    if (id === 'awards') return mode.awards.length > 0
+    return true
+  })
   const sections = {
     skills: <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{mode.skills.map((group) => <SkillGroup key={group.title} group={group} />)}</div>,
     projects: <ProjectBrowser key={mode.id} projects={mode.projects} />,
@@ -80,15 +84,7 @@ export default function ModePage({ mode }: { mode: Mode }) {
         <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{mode.education.focus}</p>
       </div>
     </article>,
-    awards: mode.awards.length ? <div className="grid gap-4 sm:grid-cols-2">{mode.awards.map((award) => <article key={award.title} className="flex items-start gap-4 rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel)] p-5"><Award size={21} className="mt-0.5 shrink-0 text-[var(--accent)]" aria-hidden="true" /><div><p className="text-sm font-bold text-[var(--accent)]">{award.date}</p><h3 className="mt-1 text-lg font-bold">{award.title}</h3></div></article>)}</div> : <p className="text-sm text-[var(--muted)]">{en.noAwards}</p>,
-    contact: <div className="rounded-[var(--radius)] border border-[var(--line)] bg-[var(--tint)] p-6 sm:p-9">
-      <h3 className="font-[family-name:var(--display)] text-2xl font-bold tracking-tight sm:text-3xl">{mode.contact.heading}</h3>
-      <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">{mode.contact.copy}</p>
-      <div className="mt-5 flex flex-wrap gap-3">
-        <a href={person.links.linkedin} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-4 text-sm font-bold text-[var(--accent-ink)] hover:underline"><FaLinkedin size={16} aria-hidden="true" /> LinkedIn <ArrowUpRight size={16} aria-hidden="true" /></a>
-        <a href={person.links.github} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--panel)] px-4 text-sm font-bold hover:underline"><FaGithub size={16} aria-hidden="true" /> GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
-      </div>
-    </div>,
+    awards: <div className="grid gap-4 sm:grid-cols-2">{mode.awards.map((award) => <article key={award.title} className="flex items-start gap-4 rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel)] p-5"><Award size={21} className="mt-0.5 shrink-0 text-[var(--accent)]" aria-hidden="true" /><div><p className="text-sm font-bold text-[var(--accent)]">{award.date}</p><h3 className="mt-1 text-lg font-bold">{award.title}</h3></div></article>)}</div>,
   }
 
   return (
@@ -99,8 +95,9 @@ export default function ModePage({ mode }: { mode: Mode }) {
           <Brand themed />
           <nav aria-label="Portfolio sections" className="hidden items-center gap-4 lg:flex">
             {visibleSections.map(({ id, label }) => <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center px-1.5 text-sm text-[var(--muted)] hover:text-[var(--accent)] hover:underline">{label}</a>)}
+            <Link to="/#contact" className="inline-flex min-h-11 items-center px-1.5 text-sm text-[var(--muted)] hover:text-[var(--accent)] hover:underline">{en.contact.label}</Link>
           </nav>
-          <ModeSwitcher mode={mode} />
+          <ModeSwitcher key={mode.id} mode={mode} />
         </div>
       </header>
       <motion.main key={mode.id} id="mode-main" tabIndex={-1} initial={reducedMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.38 }} className="outline-none">
@@ -123,6 +120,7 @@ export default function ModePage({ mode }: { mode: Mode }) {
         </section>
         <nav aria-label="Portfolio sections" className="mx-auto flex max-w-[1184px] flex-wrap gap-x-4 border-b border-[var(--line)] px-5 py-2 sm:px-8 lg:hidden">
           {visibleSections.map(({ id, label }) => <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center text-sm text-[var(--muted)] hover:underline">{label}</a>)}
+          <Link to="/#contact" className="inline-flex min-h-11 items-center text-sm text-[var(--muted)] hover:underline">{en.contact.label}</Link>
         </nav>
         <div className="mx-auto max-w-[1184px] space-y-12 px-5 py-10 sm:space-y-16 sm:px-8 sm:py-14">
           {visibleSections.map(({ id, label }, index) => <section id={id} key={id} aria-labelledby={`${id}-title`} className="scroll-mt-24"><SectionHeader id={id} label={label} index={index} />{sections[id]}</section>)}
